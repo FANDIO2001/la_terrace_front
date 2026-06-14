@@ -1,0 +1,78 @@
+.auth-steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.auth-steps__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  text-align: center;
+  position: relative;
+}
+
+.auth-steps__item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: calc(50% + 18px);
+  width: calc(100% - 36px);
+  height: 2px;
+  background: var(--color-border);
+  z-index: 0;
+}
+
+.auth-steps__item--done:not(:last-child)::after {
+  background: var(--color-terracotta);
+}
+
+.auth-steps__number {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  background: var(--color-cream);
+  border: 2px solid var(--color-border);
+}
+
+.auth-steps__item--active .auth-steps__number {
+  color: var(--color-white);
+  background: var(--color-terracotta);
+  border-color: var(--color-terracotta);
+}
+
+.auth-steps__item--done .auth-steps__number {
+  color: var(--color-white);
+  background: var(--color-forest);
+  border-color: var(--color-forest);
+}
+
+.auth-steps__label {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  line-height: 1.2;
+}
+
+.auth-steps__item--active .auth-steps__label {
+  color: var(--color-charcoal);
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .auth-steps__label {
+    font-size: 0.62rem;
+  }
+}

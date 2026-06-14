@@ -1,0 +1,99 @@
+.dash-profile__hero {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  margin-bottom: 1.25rem;
+  padding: clamp(1.35rem, 2.5vw, 1.75rem);
+  background: linear-gradient(135deg, var(--dash-surface, #fff) 0%, rgba(250, 246, 239, 0.8) 100%);
+  border: 1px solid var(--dash-border, rgba(30, 58, 50, 0.1));
+  border-radius: 20px;
+  box-shadow: var(--dash-shadow, 0 8px 24px rgba(26, 26, 24, 0.06));
+}
+
+.dash-profile__avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, var(--color-forest), var(--color-forest-light));
+  color: var(--color-gold-soft);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(30, 58, 50, 0.2);
+}
+
+.dash-profile__hero h2 {
+  font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+  margin-top: 0.15rem;
+}
+
+.dash-profile__hero p {
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+}
+
+.dash-profile__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.dash-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.dash-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.dash-field span {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--color-charcoal);
+}
+
+.dash-field input,
+.dash-field textarea {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--dash-border, rgba(30, 58, 50, 0.1));
+  border-radius: 12px;
+  background: var(--color-cream);
+  font: inherit;
+  color: var(--color-text);
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.dash-field input:focus,
+.dash-field textarea:focus {
+  outline: none;
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 3px rgba(201, 169, 98, 0.15);
+  background: var(--dash-surface, #fff);
+}
+
+.dash-field textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+@media (max-width: 960px) {
+  .dash-profile__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .dash-profile__hero {
+    flex-direction: column;
+    text-align: center;
+  }
+}

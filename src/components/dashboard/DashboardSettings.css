@@ -1,0 +1,104 @@
+.dash-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 720px;
+}
+
+.dash-settings__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.dash-settings__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--dash-border, rgba(30, 58, 50, 0.1));
+}
+
+.dash-settings__item:last-child {
+  border-bottom: none;
+}
+
+.dash-settings__item h3 {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.dash-settings__item p {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.dash-settings__toggle {
+  position: relative;
+  flex-shrink: 0;
+  width: 48px;
+  height: 28px;
+  cursor: pointer;
+}
+
+.dash-settings__toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.dash-settings__toggle-track {
+  position: absolute;
+  inset: 0;
+  background: var(--color-cream-dark);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--dash-border, rgba(30, 58, 50, 0.1));
+  transition: background var(--transition);
+}
+
+.dash-settings__toggle-track::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-white);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition);
+}
+
+.dash-settings__toggle input:checked + .dash-settings__toggle-track {
+  background: var(--color-forest);
+}
+
+.dash-settings__toggle input:checked + .dash-settings__toggle-track::after {
+  transform: translateX(20px);
+}
+
+.dash-settings__danger {
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.dash-settings__delete {
+  color: #dc2626;
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.dash-settings__delete:hover {
+  background: #fef2f2;
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
+@media (max-width: 640px) {
+  .dash-settings__item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
